@@ -1,0 +1,61 @@
+---
+title: Survivor Turkiye Design Guide
+owner: product-design
+updated: 2026-02-01
+---
+
+## Visual Direction
+- Tone: “tribal/night show” but daha organik; yanık turuncu (rust/ember) ana vurgu, siyaha yakın kömür zemin, lagoon-teal ikincil, hafif kum ışıması. Referans: Survivor logosu ve TV8 All Star afişindeki turuncu/teal karşıtlığı. citeturn1search6turn1search5
+- Atmosphere: layered gradients + grain overlay; parlak neon yerine sıcak yanık renkler.
+- Brand tokens (globals.css):
+  - bg `#0a0d13`, surface `#0f141c`, surface-soft `#131a24`
+  - ink `#f8f5ef`, ink-soft `rgba(248,245,239,0.78)`
+  - accent rust `#d9772b`, accent-strong ember `#b45309`
+  - teal `#1f9ea8`
+  - sand `#f1d8a5`
+  - stroke `rgba(255,255,255,0.08)`
+
+## Typography
+- Display: Bebas Neue (Survivor afişlerindeki condensed, yüksek ağırlık hissi).
+- Body: Manrope (okunabilir uzun metin).
+- Meta: Uppercase, geniş tracking.
+
+## Layout Principles
+- Max width 1200–1280px; generous padding (24–40px) to feel editorial, not app-like.
+- Sticky header with glass background; quick CTA “Günün Anketi”.
+- Card system: glass cards with 1px stroke + soft shadow; rounded-2xl/3xl.
+- Grid rhythm:
+  - Home hero split: 1.1fr/0.9fr
+  - News list: single column with density; side column for poll + pulse.
+  - Archive/profiles: 2-col on desktop, 1-col on mobile.
+
+## Key Surfaces
+- Hero: headline + subhead + dual CTA; metric tiles (daily volume, weekly index).
+- News list item: category/date row, title, 2–3 line excerpt.
+- Poll block: question, pill options, CTA button; results later.
+- Pulse block: short explainer + link to full dashboard.
+- Contestant card: trend tag (yükseliş/düşüş/dengede), name, short spotlight.
+- Episode card: date, title, 1–2 line recap.
+
+## Imagery & Branding
+- Prefer abstract backplates (grain/gradient) over copyrighted show photos.
+- If contestant imagery is needed, use silhouette or custom icon set until licensed assets are cleared.
+- Use orange glow for “live / breaking” states; cyan for “pulse / data”.
+
+## SEO & Content Blocks
+- Each detail page: intro paragraph, meta row (category/date/reading time), related links.
+- Schema targets: `Article`, `BreadcrumbList`; canonical per page.
+
+## Accessibility
+- Contrast: maintain 4.5:1 on text; accent on dark uses cyan/orange with white text.
+- Focus states: 1.5px outline in brand-strong.
+
+## Components Checklist (Tailwind)
+- `.glass` utility (already in globals.css) for cards.
+- CTA buttons: primary `bg-[--accent] text-slate-900`; secondary outlined with border-white/20.
+- Pills: border-white/15, rounded-full, text-xs.
+- Meta labels: `uppercase tracking-[0.2em] text-white/50 text-xs`.
+
+## Next Steps
+- Add reusable card components (NewsCard, PollCard, ContestantCard) to reduce duplication.
+- Add light grain texture overlay if needed (CSS background-image) to deepen the night-island mood.

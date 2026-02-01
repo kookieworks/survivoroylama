@@ -1,0 +1,23 @@
+{
+  "name": "survivoroylama-scraper",
+  "module": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun --hot src/index.ts",
+    "start": "bun src/index.ts",
+    "crawl": "bun src/crawl.ts",
+    "articles": "bun src/fetch-articles.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "p-limit": "^7.2.0",
+    "zod": "^4.3.6"
+  }
+}
